@@ -1,0 +1,71 @@
+<br />
+<br />
+#<div align=center>Egoboo File Format Revision</div>
+<br />
+<br />
+<div align=center>Egoboo Developer's Request for Comments ● Michael Heilmann (Developer) ● January 2015</div>
+<br />
+<br />
+<br />
+  
+  
+    
+    
+  
+**Status of this Memo**
+
+  This document explores possibilities of improving Egoboo's declarative
+  file formats and requests discussion and suggestions for the improvements.
+
+- _Maintainer_:   Michael Heilmann
+- _Last updated_: 2015-01-25
+
+
+**TABLE OF CONTENTS**
+
+  I. Introduction
+
+ II. Nominal Bindings
+
+III. Values and Expressions
+
+ IV. Schemas
+ 
+## 1 Introduction
+
+   Egoboo uses sequences of assignments of values to variables to describe
+   properties of game objects. This declarative approach has turned out to be
+   sufficiently easy and sufficiently powerful to describe many relevant aspects
+   of the game. However, one problem of those sequences of assignments is, that
+   the variable being assigned is never explicitly mentioned rather the position
+   of the assignment in the its enclosing list of assignments determines the
+   variable being assigned. This positional binding scheme turned out be
+   problematic for multiple reasons:
+
+ * If such a sequence is edited (by a human or a by a program), the editor
+   needs to track the position of the value he is editing in order to know
+   which *variable* this value is assigned to. This is difficult and error
+   prone.
+ * The intention of an editor is to assign named variables values. In fact,
+    referencing them by position or even an index is an indirection of this
+    intention. This is counter-intuitive.
+ * _TODO_
+    
+For those reasons, this document proposes a new nominal assignment schema to
+replace the existing reference-by-position schema. Which can be found in
+part *1 "Nominal Bindings"* of this document.
+	
+	
+The atomic building blocks of assignments under the reference-by-name schema
+are names and values. This document explores ways to make most out of those
+those two concepts to increase the expressiveness of Egoboo's declarative
+approach: In particular the anatomy of values is investigated in part *2:
+"Values and Expressions"*. 
+
+*TODO: Schemas and automatic verification*
+
+## Nominal Bindings
+
+## Values and Names
+
+## Schemas
