@@ -66,6 +66,22 @@ approach: In particular the anatomy of values is investigated in part *2:
 
 ## Notation
 This document uses [attribute grammars](https://en.wikipedia.org/wiki/Attribute_grammar).
+Lists are used in the following attribute computations. 
+
+The tables below outline the simple (functional) language used in attribute computations
+
+| Expression     |                                          |
+|----------------|------------------------------------------|
+|`[]`            | empty list                               |
+|`[e]`           | list with single element `e`             |
+|`L0 ++ L1`      | concatenation of list `L0` and list `L1` |
+|`(e ? e0 : e1)` | if `e` evaluates to true, the expression evaluates to `e0`, otherwise to `e1`     |
+
+| Statement             |                                                             |
+|-----------------------|-------------------------------------------------------------|
+| `A.x = B.y`           | assignment of `B.x` to `A.x`                                |
+| `if e then s0 else s1`| if `e` evaluates to true, `s0` is evaluated, otherwise `s1` |
+
 
 ## Nominal Bindings
 The property that the position of an assignment in the sequence determines the variable being assigned is called positional binding. This document proposes to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement.
@@ -88,7 +104,10 @@ The property that the position of an assignment in the sequence determines the v
   the mother of *Jane Doe* and the mother would be younger than her child.
 
 Proposal:
-We propose to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement. The general form of value lists
+We propose to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement. 
+
+The following attributed grammar describes Egoboo's current positional approach:
+
 ```
 list  := stats        { list.InS = []; list.OutS = stats.OutS
                         stats.InI = 0 }
@@ -102,12 +121,12 @@ stat := assignStat    { assignStat.InS = stat.InS; stat.OutS = assignStat.OutS
 assignStat := value   { assignStat.OutS = assignStat.InS ++ [(var[assignStat.InI] <- value)]
                         assignStat.OutI = assignStat.InI }
 ```
-should be changed to
+The grammar describing the positional approach is more simplistic:
 ```
-list  := stats                  { list.InS = []; list.OutS = stats.OutS }
-stats := stat statsT            { stat.InS = stats.InS; statsT.InS = stat.OutS; stats.OutS = statsT.OutS }
+list  := stats                 { list.InS = []; list.OutS = stats.OutS }
+stats := stat statsT           { stat.InS = stats.InS; statsT.InS = stat.OutS; stats.OutS = statsT.OutS }
        | .
-statsTail := stats              { stats.InS = statsTail.InS; statsTail.OutS = stats.OutS }
+statsTail := stats             { stats.InS = statsTail.InS; statsTail.OutS = stats.OutS }
            | .
 stat := assignStat             { assignStat.InS = stat.InS; stat.OutS = assignStat.OutS }
 assignStat := name '=' value   { assignStat.OutS = assignStat.InS ++ [(var(name) <- value)] }
