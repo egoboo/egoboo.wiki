@@ -64,6 +64,9 @@ approach: In particular the anatomy of values is investigated in part *2:
 
 *TODO: Schemas and Verification*
 
+## Notation
+This document uses [attribute grammars](https://en.wikipedia.org/wiki/Attribute_grammar).
+
 ## Nominal Bindings
 The property that the position of an assignment in the sequence determines the variable being assigned is called positional binding. This document proposes to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement.
 
@@ -83,6 +86,32 @@ The property that the position of an assignment in the sequence determines the v
   ```
   \- for instance when the lines are swapped by accident - then *John Doe* would be
   the mother of *Jane Doe* and the mother would be younger than her child.
+
+Proposal:
+We propose to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement. The general form of value lists
+```
+list  := stats        { list.InS = []; list.OutS = stats.OutS
+                        stats.InI = 0 }
+stats := stat statsT  { stat.InI = stats.InI; statsT.InI = stat.OutI; stats.OutI = statsT.OutI
+                        stat.InS = stats.InS; statsT.InS = stat.OutS; stats.OutS = statsT.OutS }
+       | .
+statsTail := stats    { stats.InS = statsTail.InS; statsTail.OutS = stats.OutS }
+           | .
+stat := assignStat    { assignStat.InS = stat.InS; stat.OutS = assignStat.OutS
+                        assignStat.InI = stat.InI; stat.OutI = assignStat.OutI }
+assignStat := value   { assignStat.OutS = assignStat.InS ++ [(var[assignStat.InI] <- value)]
+                        assignStat.OutI = assignStat.InI }
+```
+should be changed to
+```
+list  := stats                  { list.InS = []; list.OutS = stats.OutS }
+stats := stat statsT            { stat.InS = stats.InS; statsT.InS = stat.OutS; stats.OutS = statsT.OutS }
+       | .
+statsTail := stats              { stats.InS = statsTail.InS; statsTail.OutS = stats.OutS }
+           | .
+stat := assignStat             { assignStat.InS = stat.InS; stat.OutS = assignStat.OutS }
+assignStat := name '=' value   { assignStat.OutS = assignStat.InS ++ [(var(name) <- value)] }
+```
 
 ## Values and Names
 
