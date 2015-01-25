@@ -62,10 +62,28 @@ those two concepts to increase the expressiveness of Egoboo's declarative
 approach: In particular the anatomy of values is investigated in part *2:
 "Values and Expressions"*. 
 
-*TODO: Schemas and automatic verification*
+*TODO: Schemas and Verification*
 
 ## Nominal Bindings
+The property that the position of an assignment in the sequence determines the variable being assigned is called positional binding. This document proposes to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement.
+
+> Example
+  When using positional assignments the reader streams the following sequence
+  of tuples
+  ```
+  "John Doe", "24", "Jane Doe", "47"
+  ```
+  The reader may map the first element of that sequence to the name attribute
+  of the character, the second element to its age and the 3rd and 4th element
+  to the name and the age of the character's mother.
+  
+> However, if the sequence was changed to
+   ```
+  "Jane Doe","24","John Doe","47"
+  ```
+  - for instance when the lines are swapped by accident - then *John Doe* would be
+  the mother of *Jane Doe* and the mother would be younger than her child.
 
 ## Values and Names
 
-## Schemas
+## Schemas and Verification
