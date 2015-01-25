@@ -67,7 +67,7 @@ approach: In particular the anatomy of values is investigated in part *2:
 ## Nominal Bindings
 The property that the position of an assignment in the sequence determines the variable being assigned is called positional binding. This document proposes to exchange positional binding to a name binding such that names are used to denote which variable(s) are assigned in an assignment statement.
 
-> Example
+> **Example** 
   When using positional assignments the reader streams the following sequence
   of tuples
   ```
