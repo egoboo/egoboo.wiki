@@ -81,7 +81,7 @@ The property that the position of an assignment in the sequence determines the v
    ```
   "Jane Doe","24","John Doe","47"
   ```
-  - for instance when the lines are swapped by accident - then *John Doe* would be
+  \- for instance when the lines are swapped by accident - then *John Doe* would be
   the mother of *Jane Doe* and the mother would be younger than her child.
 
 ## Values and Names
