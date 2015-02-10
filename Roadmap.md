@@ -1,7 +1,7 @@
 # Roadmap
 * Code Quality
    * Conversion to C++: The C part of the code base shall be converted to C++ 11.
-     Egoboo already compiles using recent C++ compilers like GCC (Linux/Windows), CLANG (Mac) and MSVC  
+     Egoboo already compiles using recent C++ compilers like GCC (Linux/Windows), CLANG (Mac) and VS2013  
      (Windows). The expressive power/brevity of C++ and its proven aptitude for game and game-related
      tools programming makes C++ a reasonable choice.
    * Establish coding & doc comment conventions: Authoritative coding & doc comment conventions for the C++ 
