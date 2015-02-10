@@ -1,4 +1,4 @@
-Egoboo uses something called Profiles. When drawing many creatures or scenery objects on the screen, it would be inefficient to store a copy of the data associated with each object in the game (sounds, textures, 3D model, etc.). 
+Egoboo uses something called Profiles. When drawing many creatures or scenery objects such as trees on the screen, it would be inefficient to store a copy of the data associated with each object in the game (sounds, textures, 3D model, etc.).
 
 Take for example the trees mentioned earlier. If we wanted to draw a forest we could do it like this:
 ![Inefficient Memory Use](http://gameprogrammingpatterns.com/images/flyweight-trees.png)
