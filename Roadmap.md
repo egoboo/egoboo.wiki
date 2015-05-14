@@ -7,10 +7,6 @@
    * Establish coding & doc comment conventions: Authoritative coding & doc comment conventions for the C++ 
      code base shall be established. Goal: Improve productivity of existing developers, make the start for
      new developers easier.
-* CMake-based Build System: Supporting a variety of systems and associated toolchains (including but not 
-  restricted to Windows, Linux and Mac), adding support for mobile devices (e.g. Android) can be facilated
-  by using CMake, a cross-platform build file generator. CMake eventually enables developers to use their
-  prefered toolset/toolchain whithout maintaining individual build files for each toolset/toolchain.
 * Transition from SDL 1 to SDL 2: As SDL 1 is reaching the end of its lifecycle, Egoboo must make the
   transition to SDL 2. We hope that SDL 2 is (mostly sufficient) to port Egoboo to variety of
   devices/operating systems including mobile devices and consoles.
