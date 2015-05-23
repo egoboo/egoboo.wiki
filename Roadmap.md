@@ -18,7 +18,7 @@
       using textual, human-readable and human-editable formats is retained. See (1) for the format
       and distribution form of documentation. Goal: Enable content creation, customization/extension
       of game mechanics without working on the C++ code.
-    * Document Game Mechanics and Lore: Consolidate Game Mechanics and Lore from all sources
+    - [ ] Document Game Mechanics and Lore: Consolidate Game Mechanics and Lore from all sources
       (Wikis, Forums, Documents as well as Source Code) into a single reference to ensure the
       immediate availabilty of this information to future coders and content creators.
       See (1) for the format and distribution form of documentation.
