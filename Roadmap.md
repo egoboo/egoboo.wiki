@@ -22,20 +22,19 @@
       (Wikis, Forums, Documents as well as Source Code) into a single reference to ensure the
       immediate availabilty of this information to future coders and content creators.
       See (1) for the format and distribution form of documentation.
--[ ] Improve Graphics Performance and Quality: Performance is poor on modern "low-end" systems that
+    - [ ] Improve Graphics Performance and Quality: Performance is poor on modern "low-end" systems that
      run games that have higher requirements than Egoboo without problems. Other features (bone 
      animation, inexpensive shaders) which basically come for free nowadays should be exploited to
      improve the experience. Furthermore, it should be investigated if certain rendering techniques
      (e.g. cell shading) work well with Egoboo and may reduce the amount of work required to produce
      artwork for the game.
-- [ ] Improve Editor (aka Cartman): Cartman is supposed to become the general purpose content creation
+    - [ ] Improve Editor (aka Cartman): Cartman is supposed to become the general purpose content creation
       tool for Egoboo - eventually with a profi and a hobby mode, to increase accessibility. Presumably,
       we will be using Qt or wxWidgets.
-
-- [ ]  Documentation shall be provided in a human-editable format and be distributed with the source code
+    - [ ] Documentation shall be provided in a human-editable format and be distributed with the source code
        of Egoboo to ensure immediate availability and preservation of existing documentation for future
        coders and content creators. Suggested format is LaTeX.
-- [ ] Appveyor integration (mostly done)
+    - [ ] Appveyor integration (mostly done)
 
 **Done**
 
