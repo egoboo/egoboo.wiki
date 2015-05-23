@@ -7,9 +7,6 @@
    * Establish coding & doc comment conventions: Authoritative coding & doc comment conventions for the C++ 
      code base shall be established. Goal: Improve productivity of existing developers, make the start for
      new developers easier.
-* Transition from SDL 1 to SDL 2: As SDL 1 is reaching the end of its lifecycle, Egoboo must make the
-  transition to SDL 2. We hope that SDL 2 is (mostly sufficient) to port Egoboo to variety of
-  devices/operating systems including mobile devices and consoles.
 * Game Mechanics
     * Fix Gameplay Bugs: This touches almost every aspect of the game, including but not restricted
       to path-finding/AI and movement, collision detection/resolution and physics. It should be
@@ -38,3 +35,13 @@
 (1) Documentation shall be provided in a human-editable format and be distributed with the source code
     of Egoboo to ensure immediate availability and preservation of existing documentation for future
     coders and content creators. Suggested format is LaTeX.
+[] Appveyor integration (mostly done)
+
+**Done**
+The following tasks are considered as completed
+(resulting code and assets entered the usual maintenance cycle):
+[x] Travis-CI integration
+[x] Transition from SDL 1 to SDL 2: As SDL 1 is reaching the end of its lifecycle, Egoboo must make the
+    transition to SDL 2. We hope that SDL 2 is (mostly sufficient) to port Egoboo to variety of
+    devices/operating systems including mobile devices and consoles.
+[x] Implementation of cross-platform unit testing
