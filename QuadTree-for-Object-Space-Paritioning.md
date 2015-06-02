@@ -1,5 +1,3 @@
-# QuadTree for Object Space Paritioning
-
 ### Proposal
 Rewrite the fast lookup for location of Objects using the QuadTree data structure for spatial paritioning. This same unified data structure can be used by the following subsystems:
 - Physics (collision detection, grabbing items)
