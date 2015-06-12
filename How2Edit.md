@@ -128,36 +128,17 @@ that will make things less portable.
 Hopefully, most of the entries in the
 PART?.TXT files will be straight forward,
 but here are some tips:
-     1. Always start at zero.
-     2. A colon is needed before each
-        entry, just follow the format and
-        it'll be okay.
-     3. Don't rearrange the entries.
-     4. Use "Force Spawn" for particles
-        that do damage, but not for effect
-        particles ( smoke, blood )
-     5. Speed limit affects the Up/Down
-        velocity, and is used to make feathers
-        fall slowly and smoke rise.
-     6. Use "Facing Rate" to rotate the
-        subspawn facing.  Useful for
-        swirly effects, but stay clear of it
-        until you know what you're doing.
-        I think the potions use this...
-     7. "Time Before End" becomes "Animation
-        Cycles Before End" when "End After
-        Last Frame" is TRUE.  Makes sense,
-        huh?
-     8. If several dynamic light particles
-        are spawned by some other particle,
-        only the first one is really a light.
-     9. Some objects have attached particles
-        ( such as the torch ).  When the torch
-        is relit, it's called reaffirming
-        attached particles.
-     10. Don't start from scratch, copy the
-         closest thing that I already made
-         and go from there.
+
+1. Always start at zero.
+2. A colon is needed before each entry, just follow the format and it'll be okay.
+3. Don't rearrange the entries.
+4. Use "Force Spawn" for particles that do damage, but not for effect particles ( smoke, blood )
+5. Speed limit affects the Up/Down velocity, and is used to make feathers fall slowly and smoke rise.
+6. Use "Facing Rate" to rotate the subspawn facing.  Useful for swirly effects, but stay clear of it until you know what you're doing. I think the potions use this...
+7. "Time Before End" becomes "Animation Cycles Before End" when "End After Last Frame" is TRUE.  Makes sense, huh?
+8. If several dynamic light particles are spawned by some other particle, only the first one is really a light.
+9. Some objects have attached particles ( such as the torch ).  When the torch is relit, it's called reaffirming attached particles.
+10. Don't start from scratch, copy the closest thing that I already made and go from there.
 
 
 
