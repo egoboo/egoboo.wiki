@@ -3,56 +3,167 @@ Each object in the game has a data.txt file that describes the ObjectProfile of 
 ValueName = value
 ``` 
 
+
+***
+
+
 ```
 Object slot number ( 0 to 63, don't use twice )	: -1
 ```
 Slot numbers are **deprecated**. These are normally calculated dynamically now. But we still need them for some old AI scripts that depend specific Profiles to have a given ID.
+
 `general.overrideProfileID`
 
 ```
 Object class name ( use underscore for spaces ) : Cobol
 ```
 A descriptive name of the Profile class type. E.g Troll, Guard, Adventurer, etc. as opposed to "Thog", "Frank" or "Luggy".
+
 `general.className`
 
 ```
 Object is lit uniformly ( TRUE or FALSE )	: FALSE
 ```
 This affects how the model is rendered. It has something to do with lighting.
+
 `model.litUniformly`
 
 ```
 Maximum ammo ( 0 for doesn't matter )		: 0
 ```
-The maximum usages of this object how maximum stack size.
+The maximum usages of this object how maximum stack size. Examples: Number of potions in stack, arrows remaining for a crossbow or charges in a wand.
+
 `ammo.max`
 
 ```
 Starting ammo ( 0 for doesn't matter )		: 0
 ```
-The base ammo this object spawns with. This could arguably be save game data, but 
+The base ammo this object spawns with. This could arguably be save game data, but some object use this field for stacking so it needs to be in the profile.
+
+`ammo.base`
+
+```
 Gender ( MALE or FEMALE or OTHER )		: RANDOM
+```
+Gender of the character.
 
+`general.gender`
 
-// Object stats
+```
 Life point bar color ( 0 to 5, 1 is red )	: 1
+```
+Which row in basicdat/bars.png to use for lifebars. We could change this to become a more sensible value like RED, PURPLE or WHITE.
+
+`general.lifeColour`
+
+```
 Mana point bar color ( 0 to 5, 5 is purple )	: 5
+```
+Which row in basicdat/bars.png to use for manabars. We could change this to become a more sensible value like RED, PURPLE or WHITE.
+
+`general.manaColour`
+
+```
 Life points ( eg. 3-5 )				: 4-8
+```
+How much life this Object has.
+
+`attribute.life`
+
+```
 Life points increase per level ( eg. 1-3 )	: 1-2
+```
+Life increase per level
+
+`attribute.lifeGainPerLevel`
+
+```
 Mana points ( eg. 0-0 )				: 2
+```
+How much mana this object has. Used for magic.
+
+`attribute.mana`
+
+```
 Mana points increase per level ( eg. 1-1 )	: 0
+```
+Mana increase per level
+
+`attribute.manaGainPerLevel`
+
+```
 Mana return rate ( eg. 0-1 )			: 0
+```
+Mana regeneration per second.
+
+`attribute.manaRegeneration`
+
+```
 Mana return increase per level ( eg. 0-1 )	: 0
+```
+Mana regeneration increase per level
+
+`attribute.manaRegenerationGainPerLevel`
+
+```
 Mana flow rate ( eg. 0-1 )			: 0
+```
+How powerful your magic is. How long you can charge stuff.
+
+`attribute.spellPower`
+
+```
 Mana flow increase per level ( eg. 0-1 )	: 0
+```
+Spell power increase per level.
+
+`attribute.spellPowerGainPerLevel`
+
+```
 Strength ( eg. 3-18 )				: 4-7
+```
+Renamed to Might.
+
+`attribute.might`
+
+```
 Strength increase per level ( eg. 0-1 )		: 0-1
+```
+`attribute.mightGainPerLevel`
+
+```
 Wisdom ( eg. 3-18 )				: 4-7
+```
+**Deprecated. Can be removed.**
+
+```
 Wisdom increase per level ( eg. 0-1 )		: 0
+```
+**Deprecated. Can be removed.**
+
+```
 Intelligence ( eg. 3-18 )			: 5-10
+```
+Renamed to intellect. Replaces both Wisdom and Intelligence.
+`attribute.intellect`
+
+```
 Intelligence increase per level ( eg. 0-1 )	: 0-1
+```
+`attribute.intellectGainPerLevel`
+
+```
 Dexterity ( eg. 3-18 )				: 20-24
+```
+Renamed to Agility.
+
+`attribute.agility`
+
+
+```
 Dexterity increase per level ( eg. 0-1 )	: 0-2
+```
+`attribute.agilityGainPerLevel`
 
 
 // More physical attributes
