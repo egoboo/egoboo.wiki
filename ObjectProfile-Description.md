@@ -550,3 +550,109 @@ The sound it makes when jumping
 ### IDSZ Expansions
 As more attributes were added or changed, IDSZ expansions were added instead. These were optional. All profile data should probably optional where if a given field is not added to data.txt, the default value will be used instead. Order does not matter. I will list the profile expansions here:
 
+**[STUK]**
+Determines if particles are allowed to be attached to the model of this object.
+
+`model.allowParticleAttachment`
+
+**[PACK]**
+Item is so big it cannot be put in your inventory.
+
+`physics.isBigItem`
+
+**[VAMP]**
+Does the object has a reflection? (vampires don't)
+
+`model.hasReflection`
+
+**[DRAW]**
+I do not know what this is for. Always draw even if not on screen? Debugging perhaps?
+
+`graphics.alwaysDraw`
+
+**[RANG]**
+Is this a ranged weapon?
+
+`general.isRangedWeapon`
+
+We should also add one for melee:
+`general.isMeleeWeapon`
+
+**[HIDE]**
+If the AI state is this number, the object is not rendered and cannot be interacted with.
+
+`ai.hideState`
+
+**[EQUI]**
+Can it be equipped?
+
+`general.isEquipment`
+
+**[SQUA]**
+Use a square collision box instead of a round or octogonal.
+
+`physics.squareCollisionBox`
+
+**[ICON]**
+I do not know that this is for.
+
+`graphics.alwaysDrawIcon`
+
+**[SHAD]**
+I do not know what this is for.
+
+`graphics.forceShadow`
+
+**[RIPP]**
+Determines if this object causes ripples when moving in water.
+
+`physics.causesRipples`
+
+**[VALU]**
+Is this object exceptionally valuable and always sold at full price, even if it was found in a shabby dungeon chest? e.g gems or gold bars.
+
+`general.isValuable`
+
+**[BOOK]**
+Is it a spell book? If so, what kind of spell book (skin type)
+
+`general.isSpellBook`
+
+**[FAST]**
+No action delay when attacking.
+
+`general.fastAttack`
+
+**[STRD]**
+**[INTD]**
+**[DEXD]**
+Might/Intellect/Agility increases damage of this weapon.
+
+`particle.damageBonusMight`
+
+`particle.damageBonusIntellect`
+
+`particle.damageBonusAgility`
+
+**[MODL]**
+Actually many different attributes of the model:
+`physics.bumpOverrideSize`
+
+`physics.bumpOverrideSizeBig`
+
+`physics.bumpOverrideHeight`
+
+`graphics.dontCullBackFaces`
+
+`graphics.skinHasTransparency`
+
+**[POOL]**
+Can learn this perk. This can be listed multiple times.
+```
+perks.canLearnPerk = Speed
+perks.canLearnPerk = Brutal_Strike
+perks.canLearnPerk = Dodge
+```
+
+
+There are more attributes that are stored for SaveGames. I will write these on a seperate page.
