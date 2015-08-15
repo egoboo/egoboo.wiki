@@ -249,6 +249,8 @@ Acceleration rate ( eg. 40 38 30 20 )       : 60 60 60 60
 We would need some kind of armor entry that contains the following info:
 
 ```
+attributes.armor.0.name = Chainmail
+attributes.armor.0.cost = 150
 attributes.armor.0.defence = 50
 attributes.armor.0.zapResist = 20
 attributes.armor.0.zapModifier = INVERSE (or NORMAL or IMMUNE or CHARGE or MANACOST)
@@ -414,17 +416,31 @@ Spawn blood effects when object is hurt?
 What kind of blood effect to spawn.
 `particle.blood.type`
 
+### Character can walk on water ( TRUE or FALSE )   : FALSE
+Character walks on top of water instead of sinking.
+`attribute.canWalkOnWater`
 
-// Extra stuff I forgot 
-Character can walk on water ( TRUE or FALSE )   : FALSE
-Character bounciness ( 0.00 to 0.95 )       : .60
+### Character bounciness ( 0.00 to 0.95 )       : .60
+Factor on how much objects bounce when they collide.
+`physics.bounciness`
 
+### Life healing when used ( 0.0 to 100.0 )     : 0.0
+**Deprecated. Can be removed.**
 
-// More stuff I forgot
-Life healing when used ( 0.0 to 100.0 )     : 0.0
-Mana cost to use ( 0.0 to 100.0 )       : 0.0
-Life return rate, ( 0 to 255 )          : 0
-Stoppedby mask ( 48 is the only one )       : 48
+### Mana cost to use ( 0.0 to 100.0 )       : 0.0
+**Deprecated. Can be removed.**
+
+### Life return rate, ( 0 to 255 )          : 0
+Should be replaced by two fields similar to attributes.manaRegeneration:
+`attribute.lifeRegeneration = 0.5-0.7`
+`attribute.lifeRegenerationGainPerLevel=0.0-0.1`
+
+### Stoppedby mask ( 48 is the only one )       : 48
+Bitfield determining what kind of mesh flags this object collides with (wall, impassable, water, etc.). Afaik every object in the game uses 48, except the Ghost monster. I think this could be better replaced with a wall walking bool.
+`physics.canWalkThroughWalls=false`
+
+### More Skin data
+```
 Skin Name 0 ( use underscores for spaces )  : BAD
 Skin Name 1 ( use underscores for spaces )  : BAD
 Skin Name 2 ( use underscores for spaces )  : BAD
@@ -433,16 +449,45 @@ Skin Cost 0 ( 0 to 65535 )          : 0
 Skin Cost 1 ( 0 to 65535 )          : 20
 Skin Cost 2 ( 0 to 65535 )          : 80
 Skin Cost 3 ( 0 to 65535 )          : 200
-Strength dampen for weapons ( 0.0 to 1.0 )  : 0.05
+```
+**This is no longer needed. See Defences section.**
 
+### Strength dampen for weapons ( 0.0 to 1.0 )  : 0.05
+**Deprecated. Replaced by an IDSZ expansion.**
 
-// Another memory lapse
-Rider cannot attack ( TRUE or FALSE )       : FALSE
-Can be dazed ( TRUE or FALSE )          : TRUE
-Can be grogged ( TRUE or FALSE )        : TRUE
-Permanent life add when used ( -256 to 256 )    : 0
-Permanent mana add when used ( -256 to 256 )    : 0
-Can see invisible ( TRUE or FALSE )     : FALSE
-Chance of being cursed ( 0 to 100 )     : 0
-Sound of Footfall ( -1 for none )       : -1
-Sound of Jump ( -1 for none )           : 0
+### Rider cannot attack ( TRUE or FALSE )       : FALSE
+Determines if the rider of this mount can attack with its weapons.
+`general.riderCannotAttack`
+
+### Can be dazed ( TRUE or FALSE )          : TRUE
+Immune to Daze effects?
+`attributes.dazeImmune`
+
+### Can be grogged ( TRUE or FALSE )        : TRUE
+Immune to groggy effects? (another confusion effect)
+`attributes.grogImmume`
+
+### Permanent life add when used ( -256 to 256 )    : 0
+**Deprecated. Can be removed.**
+
+### Permanent mana add when used ( -256 to 256 )    : 0
+**Deprecated. Can be removed.**
+
+### Can see invisible ( TRUE or FALSE )     : FALSE
+`attributes.canSeeInvisible`
+
+### Chance of being cursed ( 0 to 100 )     : 0
+Percent chance of being Kursed.
+`attributes.kurseChance`
+
+### Sound of Footfall ( -1 for none )       : -1
+The sound it makes when it hits the ground.
+`sound.footfall`
+
+### Sound of Jump ( -1 for none )           : 0
+The sound it makes when jumping
+`sound.jump`
+
+### IDSZ Expansions
+As more attributes were added or changed, IDSZ expansions were added instead. These were optional. All profile data should probably optional where if a given field is not added to data.txt, the default value will be used instead. Order does not matter. I will list the profile expansions here:
+
