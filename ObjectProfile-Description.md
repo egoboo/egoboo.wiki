@@ -104,6 +104,7 @@ Renamed to Might.
 
 ### Intelligence ( eg. 3-18 )           : 5-10
 Renamed to intellect. Replaces both Wisdom and Intelligence.
+
 `attribute.intellect`
 
 ### Intelligence increase per level ( eg. 0-1 ) : 0-1
@@ -119,6 +120,7 @@ Renamed to Agility.
 
 ### Size ( eg. 1.0 )                : 1.0
 Model render scaling. Also affects physical attributes like collision and weight.
+
 `model.size`
 
 ### Size increase per level ( eg. 0.05 )        : 0.02
@@ -126,18 +128,22 @@ Model render scaling. Also affects physical attributes like collision and weight
 
 ### Shadow size ( eg. 30, 0 is none )       : 25
 Render size of shadow sprite.
+
 `graphics.shadowSize`
 
 ### Bump size ( eg. 30 )                : 35
 Collision box size.
+
 `physics.bumpSize`
 
 ### Bump height ( eg. 70 )              : 70
 Collision box height.
+
 `physics.bumpHeight`
 
 ### Bump dampen ( 0.0 to 1.0, lower is massive )    : 0.35
 Reduces knockback from collisions.
+
 `physics.bumpDampen`
 
 ### Weight ( 0 to 255 )             : 100
@@ -146,38 +152,47 @@ Weight of object. Used for collisions and knockback. Weight of 255 means infinit
 
 ### Jump power ( eg. 14.0 )             : 11.0
 How high can it jump?
+
 `attribute.jumpPower`
 
 ### Number of jumps ( eg. 1 )           : 1
 Number of consecutive jumps it can do before it needs to touch the ground.
+
 `attribute.numberOfJumps`
 
 ### Sneak speed ( 1 to 20, 1 is good )      : 1
 At what speed the object will play the SNEAK animation. Unsure if still needed (can be made constant?).
+
 `model.sneakSpeed`
 
 ### Walk speed ( 1 to 20, 3 is good )       : 3
 At what speed the object will play the WALK animation. Unsure if still needed (can be made constant?).
+
 `model.walkSpeed`
 
 ### Run speed ( 1 to 20, 5 is good )        : 5
 At what speed the object will play the WALK animation. Unsure if still needed (can be made constant?).
+
 `model.runSpeed`
 
 ### Fly to height ( 0 is none )         : 0
 Will make the object levitate above the ground.
+
 `attribute.flyToHeight`
 
 ### Flashing AND ( 1, 3, 7, 15...  255 is don't )   : 255
 This will make the object model flash white every so often. How often is determined by the value as it is ANDed with the current game frame (i.e _currentFrame & graphics.flashingAND != 0).
+
 `graphics.flashingAND`
 
 ### Transparency blending ( 255 is normal )     : 255
 Makes this object's model transparent.
+
 `graphics.alpha`
 
 ### Light blending ( 255 is normal )        : 255
 Makes this object's model bright transparent.
+
 `graphics.light`
 
 ### Transfer blending to weapons ( TRUE or FALSE )  : TRUE
@@ -185,40 +200,50 @@ Makes this object's model bright transparent.
 
 ### Sheen ( 0 - 15, 0 is dull, 15 is shiny )    : 0
 Adds a shining effect on top of the model.
+
 `graphics.sheen`
 
 ### Phong mapping ( TRUE or FALSE )         : FALSE
 Object will be rendered with phong mapping.
+
 `graphics.phong`
 
 ### Texture X movement rate ( eg. 0.0 )     : 0.0
 ### Texture Y movement rate ( eg. 0.0 )     : 0.0
 Makes the texture of the object move around on top of the model.
+
 `graphics.textureMoveX`
+
 `graphics.textureMoveY`
 
 ### Conform to hills like a chair ( TRUE or FALSE ) : FALSE
 Will align the model flat on the mesh (like a tree) instead of straight up towards the sky (like a person).
+
 `model.stickToMesh`
 
 ### Object is totally invincible ( TRUE or FALSE )  : FALSE
 Makes the object invulnerable to all damage. Mostly used by scenery objects.
+
 `attributes.invincible`
 
 ### NonIFrame Invulnerability facing ( 0 to 65535 ) : 0
 Makes the object invulerable from attacks from specific direction when doing normal animations.
+
 `model.nonIFrameInvulnerabilityFacing`
 
 ### NonIFrame Invulnerability angle ( 0 to 32768 )  : 0
 Makes the object invulerable from attacks from specific direction when doing normal animations.
+
 `model.nonIFrameInvulnerabilityAngle`
 
 ### IFrame Invulnerability facing ( 0 to 65535 )    : 0
 Makes the object invulerable from attacks from specific direction when doing BLOCK or PARRY animations.
+
 `model.IFrameInvulnerabilityFacing`
 
 ### IFrame Invulnerability angle ( 0 to 32768 ) : 10000
 Makes the object invulerable from attacks from specific direction when doing BLOCK or PARRY animations.
+
 `model.IFrameInvulnerabilityAngle`
 
 ### Defences
@@ -287,7 +312,7 @@ Experience exchange for this object ( 0.001 )   : 0.01
 Can be removed as it is deprecated.
 
 Should look something like this:
-`
+```
 experience.value
 experience.rate.findSecret
 experience.rate.quest
@@ -297,7 +322,7 @@ experience.rate.trickery
 experience.rate.revenge
 experience.rate.teamwork
 expereince.rate.roleplay
-`
+```
 
 ### IDSZ
 ```
@@ -321,41 +346,51 @@ Note that the SKILL IDSZ is removed as it is **deprecated** and replaced by Perk
 
 ### Object is an item ( TRUE or FALSE )     : FALSE
 Can be grabbed by other objects? This is possible for pets.
+
 `general.isItem`
 
 ### Object is a mount ( TRUE or FALSE )     : FALSE
 Can be ridden by other objects?
+
 `general.isMount`
 
 ### Object is stackable ( TRUE or FALSE )       : FALSE
 Stacks in inventory when grabbed.
+
 `ammo.stackable`
 
 ### Object's name is known ( TRUE or FALSE )    : FALSE
 Name and ammo is known. We know if it is kursed and what it does.
+
 `general.identified`
 
 ### Item of known usage ( TRUE or FALSE )       : TRUE
 If we know how this item works, we might know other similar items?
+
 `general.usageKnown`
 
 ### Item carries to next module ( TRUE or FALSE )   : FALSE
 Object can be exported to a save game. Usually disabled for module specific items like quest items.
+
 `general.exportValid`
 
 ### Item requires skill ID to use ( TRUE or FALSE ) : FALSE
+
 `general.requiresSkill = [WMAG]`
 
 ### Object is a platform ( TRUE or FALSE)       : FALSE
 Can other objects stand on top of this one?
+
 `physics.isPlatform`
 
 ### Object collects money ( TRUE or FALSE )     : TRUE
 Grabs money when walking over them?
+
 `general.canCollectMoney`
 
 ### Object can open chests/doors ( TRUE or FALSE )  : TRUE
 Can interact with chests and doors?
+
 `ai.canOpenChestsAndDoors`
 
 ### DamageTarget type ( SLASH, CRUSH, POKE, HOLY, EVIL, FIRE, ICE, or ZAP )   : CRUSH
@@ -363,6 +398,7 @@ Can interact with chests and doors?
 
 ### Attack type if it's a weapon ( UNARMED, THRUST, SLICE, CHOP, BASH, LONGBOW, XBOW, FLINGED, PARRY, ZAP) : THRUST
 What attack animation to play when used.
+
 `model.attackAnimation`
 
 ### Particle attachments
@@ -372,56 +408,69 @@ Reaffirm attachments when damaged ( NONE, SLASH,
   CRUSH, POKE, HOLY, EVIL, FIRE, ICE, ZAP,) : NONE
 Particle type ( 0 to 3 )            : 0
 ```
+
 Attaches particles to the model of this object. Torches or wands are a good example.
 Reaffirm type means what kind of damage triggers attachment (like FIRE for litting a torch). Glowing eyes for monsters could also be particle effect.
-`
+
+```
 particle.attachment.amount = 0
 particle.attachment.reaffirmType = FIRE
 particle.attachment.type = 2
-`
+```
 
 ### Left ( or only ) grip valid ( TRUE or FALSE )   : TRUE
 Has a left hand it can grab stuff with.
+
 `model.leftGripValid`
 
 ### Right grip valid ( TRUE or FALSE )      : TRUE
 Has a right hand it can grab stuff with.
+
 `model.rightGripValid`
 
 ### Particle attached to weapon ( TRUE or FALSE )   : TRUE
 When activated are attack particles attached to the model of this object?
+
 `particle.attack.isAttached`
 
 ### Particle type ( 0 to 3 )            : 0
 When activated, which attack particle to spawn.
+
 `particle.attack.type`
 
 ### Amount to spawn ( 0 to 10, 0 is NoPoof )    : 8
 Poof effect is when object is removed from the game, it plays some particle effect like a dust cloud.
+
 `particle.poof.amount`
 
 ### Facing add for each one ( 0 to 65535 )      : 8192
 Adds direction offset to each poof particle spawned. (so that they spawn in every direction where object was before)
+
 `particle.poof.facingAdd`
 
 ### Particle type ( 0 to 3 )            : 5
 What kind of particle to spawn for poof effects.
+
 `particle.poof.type`
 
 ### Blud valid ( TRUE or FALSE )            : TRUE
 Spawn blood effects when object is hurt?
+
 `particle.blood.valid`
 
 ### Particle type ( 0 to 3 )            : 1
 What kind of blood effect to spawn.
+
 `particle.blood.type`
 
 ### Character can walk on water ( TRUE or FALSE )   : FALSE
 Character walks on top of water instead of sinking.
+
 `attribute.canWalkOnWater`
 
 ### Character bounciness ( 0.00 to 0.95 )       : .60
 Factor on how much objects bounce when they collide.
+
 `physics.bounciness`
 
 ### Life healing when used ( 0.0 to 100.0 )     : 0.0
@@ -432,11 +481,14 @@ Factor on how much objects bounce when they collide.
 
 ### Life return rate, ( 0 to 255 )          : 0
 Should be replaced by two fields similar to attributes.manaRegeneration:
+
 `attribute.lifeRegeneration = 0.5-0.7`
+
 `attribute.lifeRegenerationGainPerLevel=0.0-0.1`
 
 ### Stoppedby mask ( 48 is the only one )       : 48
 Bitfield determining what kind of mesh flags this object collides with (wall, impassable, water, etc.). Afaik every object in the game uses 48, except the Ghost monster. I think this could be better replaced with a wall walking bool.
+
 `physics.canWalkThroughWalls=false`
 
 ### More Skin data
@@ -457,14 +509,17 @@ Skin Cost 3 ( 0 to 65535 )          : 200
 
 ### Rider cannot attack ( TRUE or FALSE )       : FALSE
 Determines if the rider of this mount can attack with its weapons.
+
 `general.riderCannotAttack`
 
 ### Can be dazed ( TRUE or FALSE )          : TRUE
 Immune to Daze effects?
+
 `attributes.dazeImmune`
 
 ### Can be grogged ( TRUE or FALSE )        : TRUE
 Immune to groggy effects? (another confusion effect)
+
 `attributes.grogImmume`
 
 ### Permanent life add when used ( -256 to 256 )    : 0
@@ -474,18 +529,22 @@ Immune to groggy effects? (another confusion effect)
 **Deprecated. Can be removed.**
 
 ### Can see invisible ( TRUE or FALSE )     : FALSE
+
 `attributes.canSeeInvisible`
 
 ### Chance of being cursed ( 0 to 100 )     : 0
 Percent chance of being Kursed.
+
 `attributes.kurseChance`
 
 ### Sound of Footfall ( -1 for none )       : -1
 The sound it makes when it hits the ground.
+
 `sound.footfall`
 
 ### Sound of Jump ( -1 for none )           : 0
 The sound it makes when jumping
+
 `sound.jump`
 
 ### IDSZ Expansions
