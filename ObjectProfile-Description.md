@@ -335,13 +335,13 @@ Vuilnerability ID ( eg. [SILV] for werewolves ) : [NONE]
 ```
 
 Pretty straight forward:
-`
+```
 idsz.parent = [HUMA]
 idsz.type = [BEAR]
 idsz.special = [WAKE]
 idsz.hate = [NONE]
 idsz.vuilnerability = [NONE]
-`
+```
 Note that the SKILL IDSZ is removed as it is **deprecated** and replaced by Perks.
 
 ### Object is an item ( TRUE or FALSE )     : FALSE
