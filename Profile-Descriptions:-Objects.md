@@ -12,6 +12,13 @@ Slot numbers are **deprecated**. These are normally calculated dynamically now. 
 
 `general.overrideProfileID`
 
+Zefz> Note: I think it would make more sense to update the script of these wierd objects instead of keeping the old slot number system. 
+Example:
+```
+tmpargument = "moduletool.obj"
+SpawnExactObject
+```
+
 ### Object class name ( use underscore for spaces ) : Cobol
 A descriptive name of the Profile class type. E.g Troll, Guard, Adventurer, etc. as opposed to "Thog", "Frank" or "Luggy".
 
