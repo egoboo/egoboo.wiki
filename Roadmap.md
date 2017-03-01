@@ -34,7 +34,7 @@
     - [ ] Documentation shall be provided in a human-editable format and be distributed with the source code
        of Egoboo to ensure immediate availability and preservation of existing documentation for future
        coders and content creators. Suggested format is LaTeX.
-    - [ ] Appveyor integration (mostly done)
+    - [x] Appveyor integration (mostly done)
 
 **Done**
 
